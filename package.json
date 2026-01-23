@@ -13,6 +13,7 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@fortawesome/fontawesome-free": "^7.1.0",
+    "@mui/icons-material": "^7.3.7",
     "@mui/material": "^7.3.7",
     "ag-charts": "^0.0.1",
     "ag-charts-react": "^13.0.0",
