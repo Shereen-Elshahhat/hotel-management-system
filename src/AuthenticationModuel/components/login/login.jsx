@@ -1,15 +1,4 @@
-<<<<<<< HEAD
-import React from "react";
 
- function Login(){
-    return(
-        <>
-        <h2>llooogin</h2>
-        </>
-    )
- }
-  export default Login;
-=======
 import React, { useContext } from "react";
 import {
   Box,

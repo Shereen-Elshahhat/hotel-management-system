@@ -1,15 +1,4 @@
-<<<<<<< HEAD
-import React from "react";
 
- function Forgetpass(){
-    return(
-        <>
-        <h2>fff</h2>
-        </>
-    )
- }
-  export default Forgetpass;
-=======
 import React from 'react';
 import forgetImg from "../../../assets/forgot.png";
 import axios from "axios";

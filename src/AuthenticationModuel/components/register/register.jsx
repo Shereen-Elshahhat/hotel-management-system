@@ -1,15 +1,4 @@
-<<<<<<< HEAD
-import React from "react";
 
- function Register(){
-    return(
-        <>
-        <h2>rrrr</h2>
-        </>
-    )
- }
-  export default Register;
-=======
 import React, { useState } from "react";
 import {
   Box,

@@ -8,13 +8,10 @@ import Forgetpass from './AuthenticationModuel/components/forgetpass/forgetpass'
 import Notfound from './sharedmoduel/Notfound/Notfound';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-<<<<<<< HEAD
-
-=======
 import MasterLayout from './MasterLayout/MasterLayout';
 import Dashboard from './Dashboard/Dashboard';
 import ProtectedRoute from './sharedmoduel/ProtectedRouting/ProtectedRouting';
->>>>>>> feature/shereen
+
 
 
 
@@ -33,9 +30,7 @@ function App() {
         
       ]
     },
-<<<<<<< HEAD
-      
-=======
+
       {
       path: "dashboard",
       element: (
@@ -50,7 +45,7 @@ function App() {
        
       ],
     },
->>>>>>> feature/shereen
+
   ])
 
   return (
