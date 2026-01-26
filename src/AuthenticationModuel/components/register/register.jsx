@@ -20,7 +20,7 @@ import PhotoCamera from "@mui/icons-material/PhotoCamera";
 import { useForm, Controller,useWatch } from "react-hook-form";
 import regimg from "../../../assets/register.jpg";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
 import { baseURL, User_URL } from "../../../constants/api";
 import { toast } from "react-toastify";
 
@@ -39,22 +39,20 @@ function Register() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [imagePreview, setImagePreview] = useState(null);
-  const [selectedImage, setSelectedImage] = useState(null);
+  // const [imagePreview, setImagePreview] = useState(null);
+  // const [selectedImage, setSelectedImage] = useState(null);
 
   // Handle image selection and preview
-  const handleImageUpload = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      setSelectedImage(file); // store file for submission
-      const reader = new FileReader();
-      reader.onloadend = () => setImagePreview(reader.result);
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const onSubmit = async (data) => {
-    try {
+  // const handleImageUpload = (event) => {
+  //   const file = event.target.files[0];
+  //   if (file) {
+  //     setSelectedImage(file); // store file for submission
+  //     const reader = new FileReader();
+  //     reader.onloadend = () => setImagePreview(reader.result);
+  //     reader.readAsDataURL(file);
+  //   }
+  // };
+  const appenToFormData= (data)=>{
       const formData = new FormData();
       formData.append("userName", data.userName);
       formData.append("country", data.country);
@@ -62,20 +60,19 @@ function Register() {
       formData.append("email", data.email);
       formData.append("password", data.password);
       formData.append("confirmPassword", data.confirmPassword);
-      formData.append("role", data.role);
+      formData.append("role","user");
+      formData.append("profileImage", data.profileImage[0]);
+      return formData;
+  }
+    // console.log(data);
 
-      // append profile image if selected
-      if (selectedImage) {
-        formData.append("profileImage", selectedImage);
-      }
-console.log("Submitting form...");
+  const onSubmit = async (data) => {
+    let registerData= appenToFormData(data);
+   
+    
+    try {
       const response = await axios.post(
-        `${baseURL}${User_URL.REGISTER}`,
-        formData,
-        {
-          headers: { "Content-Type": "multipart/form-data"},
-        }
-      );
+        `${baseURL}${User_URL.REGISTER}`,registerData );
       console.log("Response received", response);
       toast.success("Registration successful!");
       navigate("/login");
@@ -156,22 +153,14 @@ console.log("Submitting form...");
                 onSubmit={handleSubmit(onSubmit)}
               >
                 {/* User Name */}
-                <TextField
-                  fullWidth
-                  label="User Name"
-                  margin="dense"
-                  size="small"
-                  {...register("userName", { required: "User name is required" })}
-                  error={!!errors.userName}
-                  helperText={errors.userName?.message}
-                />
+              
 
                 {/* Profile Image + Role */}
                 <Box sx={{ display: "flex", alignItems: "center", gap: 2, mt: 1 }}>
                   {/* Image Upload */}
                   <Box sx={{ position: "relative" }}>
                     <Avatar
-                      src={imagePreview}
+                      // src={imagePreview}
                       sx={{ width: 40, height: 40, bgcolor: "#3252DF" }}
                     />
                     <input
@@ -180,7 +169,7 @@ console.log("Submitting form...");
                       id="profile-image"
                       style={{ display: "none" }}
                       {...register("profileImage")}
-                      onChange={handleImageUpload}
+                     
                     />
                     <label htmlFor="profile-image">
                       <IconButton
@@ -202,6 +191,15 @@ console.log("Submitting form...");
                     </label>
                   </Box>
 
+  <TextField
+                  fullWidth
+                  label="User Name"
+                  margin="dense"
+                  size="small"
+                  {...register("userName", { required: "User name is required" })}
+                  error={!!errors.userName}
+                  helperText={errors.userName?.message}
+                />
                   {/* Role Select */}
                   <Controller
                     name="role"

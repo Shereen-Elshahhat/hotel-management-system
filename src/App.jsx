@@ -10,6 +10,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import MasterLayout from './MasterLayout/MasterLayout';
 import Dashboard from './Dashboard/Dashboard';
+import ProtectedRoute from './sharedmoduel/ProtectedRouting/ProtectedRouting';
 
 
 
@@ -30,7 +31,11 @@ function App() {
     },
       {
       path: "dashboard",
-      element:  <MasterLayout />,
+      element: (
+         <ProtectedRoute>
+          <MasterLayout />
+         </ProtectedRoute>
+      ) ,
       errorElement: <Notfound />,
       children: [
         { index: true, element: <Dashboard /> },
@@ -43,8 +48,10 @@ function App() {
   return (
 
     <>
-      <RouterProvider router={routes}></RouterProvider>
-        <ToastContainer />
+   
+          <RouterProvider router={routes}></RouterProvider>
+          <ToastContainer />
+      
     </>
   )
 }
