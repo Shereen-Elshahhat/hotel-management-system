@@ -7,6 +7,10 @@ import Resetpass from './AuthenticationModuel/components/resetpass/resetpass';
 import Forgetpass from './AuthenticationModuel/components/forgetpass/forgetpass';
 import Notfound from './sharedmoduel/Notfound/Notfound';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import MasterLayout from './MasterLayout/MasterLayout';
+import Dashboard from './Dashboard/Dashboard';
+
 
 
 function App() {
@@ -24,12 +28,23 @@ function App() {
         
       ]
     },
+      {
+      path: "dashboard",
+      element:  <MasterLayout />,
+      errorElement: <Notfound />,
+      children: [
+        { index: true, element: <Dashboard /> },
+
+       
+      ],
+    },
   ])
 
   return (
 
     <>
       <RouterProvider router={routes}></RouterProvider>
+        <ToastContainer />
     </>
   )
 }
