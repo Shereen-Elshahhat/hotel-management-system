@@ -15,7 +15,7 @@ export default function AuthProvider({ children }) {
     try {
       const token = localStorage.getItem("token");
       if (token) {
-        const decoded = jwtDecode(token);
+        const decoded = jwtDecode("token");
         setLoginData(decoded);
       }
     } catch (err) {
