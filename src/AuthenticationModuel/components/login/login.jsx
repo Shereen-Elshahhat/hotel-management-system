@@ -1,4 +1,3 @@
-
 import React, { useContext } from "react";
 import {
   Box,
@@ -277,4 +276,4 @@ function Login() {
 }
 
 export default Login;
->>>>>>> feature/shereen
+
