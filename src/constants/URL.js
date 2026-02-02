@@ -3,7 +3,7 @@ import {baseURL } from "./api";
 
 export const axiosInstance = axios.create({
     baseURL,
-    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+    // headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
 });
 
 // ✅ Add token dynamically before every request

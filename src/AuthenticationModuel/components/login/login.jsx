@@ -35,9 +35,16 @@ function Login() {
   const onSubmit = async (data) => {
     try {
       let response = await axios.post(`${baseURL}${User_URL.LOGIN}`, data);
-      console.log(response);
-          localStorage.setItem("token", response.data.token);
-     saveLoginData();
+      console.log(response.data);
+      console.log(response.data.data.token)
+      let token = response.data.data.token;
+      if (token.startsWith("Bearer ")) {
+         token = token.slice(7); // يشيل أول 7 حروف "Bearer "
+        }
+     localStorage.setItem("token", token);
+
+      console.log("TOKEN FROM LS:", token);
+      saveLoginData();
           toast.success("login succesful");
       navigate("/Dashboard");
     } catch (error) {

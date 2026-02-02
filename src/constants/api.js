@@ -2,6 +2,7 @@ export const baseURL = "https://upskilling-egypt.com:3000/api/v0"
 export const imgBaseURL ="https://upskilling-egypt.com:3000/"
 
 export  const User_URL = {
+    DASHBOARD: { GET_SUMMARY: `${baseURL}/admin/dashboard` },
     LOGIN: "/portal/users/login",
     REGISTER: "/portal/users",
     FORGETPASS: "/portal/users/forgot-password",
@@ -10,3 +11,33 @@ export  const User_URL = {
     CHANGEPASS: "/portal/users/change-password",
     GET_USER_PROFILE: (id)=> `/admin/users/${id}`
 }
+export const Room_URL ={
+    GETALLROOMS : "/admin/rooms?page=1&size=10",
+    CREATE_ROOM : "/admin/rooms",
+    DELETE_ROOM : (id)=> `/admin/rooms/${id}`,
+    UPDATE_ROOM : (id)=> `/admin/rooms/${id}`,
+    
+}
+
+export const Ads_URL ={
+    GETALLADS :"/admin/ads",
+    DELETE_ADS : (id)=> `/admin/ads/${id}`,
+    UPDATE_ADS : (id)=> `/admin/ads/${id}`,
+    CREATE_AD: `${baseURL}/admin/Ads`,
+    GET_AD: (id) => `${baseURL}/admin/Ads/${id}`,
+}
+
+export const Fasilities_URL ={
+    GETALLFASILITIES :"/admin/room-facilities",
+    CREATE_FASILITIES : "/admin/room-facilities",
+    DELETE_FASILITIES : (id)=> `/admin/room-facilities/${id}`,
+    UPDATE_FASILITIES : (id)=> `/admin/room-facilities/${id}`,
+}
+
+export const Booking_URL ={
+    GETALLBOOKING :"/admin/booking?page=1&size=10",
+    DELETE_BOOKING : (id)=> `/admin/booking/${id}`,
+}
+
+
+
