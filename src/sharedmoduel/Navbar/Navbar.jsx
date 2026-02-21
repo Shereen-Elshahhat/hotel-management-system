@@ -6,7 +6,7 @@ import {
   Box,
   
 } from "@mui/material";
-import img from '../../assets/trendy-house-wife-vector.jpg';
+import img from '../../assets/user.jpg';
 import MenuOpenIcon from "@mui/icons-material/MenuOpen";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useContext } from "react";

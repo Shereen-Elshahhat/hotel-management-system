@@ -42,7 +42,7 @@ function Login() {
          token = token.slice(7); // يشيل أول 7 حروف "Bearer "
         }
      localStorage.setItem("token", token);
-
+      // setIsAuth(true);
       console.log("TOKEN FROM LS:", token);
       saveLoginData();
           toast.success("login succesful");
@@ -126,7 +126,7 @@ function Login() {
                 If you don't have an account register <br />
                 You can{" "}
                 <Link
-                  href="/register"
+                  href="/auth/register"
                   sx={{
                     color: "#3252DF",
                     textDecoration: "none",

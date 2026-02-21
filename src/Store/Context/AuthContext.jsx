@@ -11,16 +11,29 @@ export default function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
   const [fullUserData, setFullUserData] = useState(null);
 
+
+   // ✅ الحالة اللي هتتحكم في الـ Navbar
+  const [isAuth, setIsAuth] = useState(
+    Boolean(localStorage.getItem("token"))
+  );
+
+
   const saveLoginData = async () => {
     try {
       const token = localStorage.getItem("token");
       if (token) {
         const decoded = jwtDecode(token);
         setLoginData(decoded);
+        setIsAuth(true);
+      }
+        else {
+        setLoginData(null);
+        setIsAuth(false);
       }
     } catch (err) {
       console.error("Invalid token", err);
       localStorage.removeItem("token");
+      setIsAuth(false);
     } finally {
       setIsLoading(false);
     }
@@ -30,7 +43,7 @@ export default function AuthProvider({ children }) {
     try {
       const res = await axiosInstance.get(User_URL.GET_CURRENT_USER);
       setFullUserData(res.data);
-      console.log(res.data);
+      // console.log(res.data);
       
     } catch (err) {
       console.error("Failed to fetch user data", err);
@@ -40,7 +53,7 @@ export default function AuthProvider({ children }) {
   useEffect(() => {
     if (localStorage.getItem("token")) {
       saveLoginData();
-      getCurrentUser();
+      // getCurrentUser();
     } else {
       setLoginData(null);
       setIsLoading(false);
@@ -50,6 +63,7 @@ export default function AuthProvider({ children }) {
   const logOutUser = () => {
     localStorage.removeItem("token");
     saveLoginData();
+    setIsAuth(false);
     setFullUserData(null);
    
   };
@@ -65,6 +79,7 @@ export default function AuthProvider({ children }) {
         fullUserData,
         getCurrentUser,
         logOutUser,
+        isAuth, 
       }}
     >
       {children}

@@ -14,7 +14,7 @@ import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { useState } from "react";
 import { useForm, useWatch,Controller } from "react-hook-form";
-import resetImg from "../../../assets/Reset.jpg";
+import resetImg from "../../../assets/forgot.png";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { User_URL } from "../../../constants/api";

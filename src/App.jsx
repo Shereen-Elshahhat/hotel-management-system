@@ -19,7 +19,20 @@ import UserList from './usermodule/userlist/userlist';
 import Booking from './bookingmodule/booking/booking';
 import ChangePass from './AuthenticationModuel/components/changepass/changepass';
 import AuthProvider from './Store/Context/AuthContext';
+import Landinglayout from './landinglayout/landinglayout';
+import LandingPage from './landingpage/landingpage';
+import ExplorePage from './landingpages/explore/explorepage';
+import FavPage from './landingpages/favoritespage/favoritespage';
+import DetailsPage from './landingpages/detailspage/detailspage';
+import AdminProtectedRoute from './sharedmoduel/AdminProtectedRoute/AdminProtectedRoute';
+import UserProtectedRoute from './sharedmoduel/UserProtectedRoute/UserProtectedRoute';
+import PaymentPage from './payment/paymentpage';
+import CheckoutForm from './components/payment/checkout';
+import PaymentSuccess from './payment/paymentsuccess';
+// import { loadStripe } from '@stripe/stripe-js';
 
+
+// const stripePromise = loadStripe("pk_test_51OTjURBQWp069pqTmqhKZHNNd3kMf9TTynJtLJQIJDOSYcGM7xz3DabzCzE7bTxvuYMY0IX96OHBjsysHEKIrwCK006Mu7mKw8");
 
 
 
@@ -27,10 +40,28 @@ function App() {
   const routes = createBrowserRouter([
     {
       path:'',
+      element:
+        <UserProtectedRoute>
+           <Landinglayout/>
+        </UserProtectedRoute>
+      ,errorElement:<Notfound/>,
+      children:[
+        {index:true,element:<LandingPage/>},
+        {path:"landingpage",element:<LandingPage/>},
+        {path:"explorepage",element:<ExplorePage/>},
+        {path:"favoritespage",element:<FavPage/>},
+        {path:"detailspage/:id",element:<DetailsPage/>},
+        {path:"paymentpage/:id",element:<PaymentPage/>},
+        {path:"paymentsuccess/:id",element:<PaymentSuccess/>},
+        {path:"checkout",element:<CheckoutForm/>},
+      ]
+    },
+    {
+      path:'auth',
       element:<Authlayout/>,
       errorElement:<Notfound/>,
       children:[
-        {index:true,element:<Login/>},
+        // {index:true,element:<Login/>},
         {path:'login',element:<Login/>},
         {path:'register',element:<Register/>},
         {path:'resetpass',element:<Resetpass/>},
@@ -42,11 +73,11 @@ function App() {
 
       {
       path: "dashboard",
-      element: (
-         <ProtectedRoute>
+      element: 
+        <AdminProtectedRoute>
           <MasterLayout />
-       </ProtectedRoute>
-      ) ,
+        </AdminProtectedRoute>
+       ,
       errorElement: <Notfound />,
       children: [
         { index: true, element: <Dashboard /> },
@@ -68,7 +99,7 @@ function App() {
   return (
 
     <>
-      <AuthProvider>  
+      <AuthProvider >  
           <RouterProvider router={routes}></RouterProvider>
           <ToastContainer />
       </AuthProvider>

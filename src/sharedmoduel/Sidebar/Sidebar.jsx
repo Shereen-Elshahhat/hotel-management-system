@@ -40,7 +40,7 @@ function Sidebar({ collapsed, drawerWidth }) {
    let {loginData,logOutUser} =useContext(AuthContext);
   const handleLogout =()=>{
     logOutUser();
-    navigate("/login",{replace:true});
+    navigate("/auth/login",{replace:true});
   }
 
     return(

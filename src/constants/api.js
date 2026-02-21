@@ -39,5 +39,13 @@ export const Booking_URL ={
     DELETE_BOOKING : (id)=> `/admin/booking/${id}`,
 }
 
+export const FavRoom_URL ={
+    GETALLFAVROOM :"/portal/favorite-rooms",
+    ADDTOFAV_ROOM :"/portal/favorite-rooms",
+    REMOVEFAV_ROOM :"/portal/favorite-rooms/",
+}
 
+export const BOOKING = {
+    PAY_BOOKING : (id)=> `/portal/booking/${id}`,
+  }
 
