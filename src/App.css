@@ -1,0 +1,25 @@
+.submit-button{
+    background-color: blue;
+    padding: 10px;
+    width: 100%;
+    color: rgb(255, 255, 255);
+    margin-top: 35px;
+    border: 0;
+    font-size: 16px;
+    border-radius: 2px;
+    
+}
+#card-element{
+    background-color: rgb(241, 241, 241);
+    color: black;
+    padding: 13px;
+    margin-top: 5px;
+}
+.amount-display{
+    background-color: rgb(241, 241, 241);
+    text-align: center;
+    padding: 10px;
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
